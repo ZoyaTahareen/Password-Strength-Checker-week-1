@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Password Checker</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fdf4f7;font-family:'Segoe UI',sans-serif}
+.card{width:380px;background:#fff;border:1px solid #f5d0de;border-radius:20px;padding:2rem;box-shadow:0 8px 40px rgba(220,80,120,.08)}
+h1{font-size:22px;color:#2d1a22;margin-bottom:.3rem}
+p{font-size:12px;color:#b07a90;margin-bottom:1.5rem}
+.box{position:relative;margin-bottom:1rem}
+input{width:100%;padding:12px 40px 12px 14px;background:#fdf4f7;border:1.5px solid #f5d0de;border-radius:10px;color:#2d1a22;font-size:14px;outline:none;transition:.2s}
+input:focus{border-color:#e0507a}
+button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#c9a0b2;cursor:pointer;font-size:16px}
+.bars{display:flex;gap:5px;margin-bottom:8px}
+.bar{flex:1;height:4px;border-radius:4px;background:#fde8ef;transition:background .3s}
+.row{display:flex;justify-content:space-between;margin-bottom:1.2rem;font-size:12px}
+#lbl{font-weight:700;color:#c9a0b2;transition:color .3s}#cnt{color:#c9a0b2}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:1.2rem}
+.chk{font-size:12px;color:#c9a0b2;display:flex;align-items:center;gap:6px;transition:color .3s}
+.chk.ok{color:#e0507a}.chk.ok span{background:#e0507a;border-color:#e0507a;color:#fff}
+span.dot{width:15px;height:15px;border-radius:50%;border:1.5px solid #f5d0de;display:grid;place-items:center;font-size:8px;flex-shrink:0;transition:.25s}
+#tip{font-size:12px;color:#b07a90;background:#fdf4f7;border:1px solid #f5d0de;border-radius:8px;padding:9px 12px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🔑 Password Checker</h1>
+  <p>Let's see how secure your password is.</p>
+  <div class="box">
+    <input type="password" id="pw" placeholder="Enter password…" oninput="run()"/>
+    <button onclick="tog()">👁</button>
+  </div>
+  <div class="bars"><div class="bar" id="b1"></div><div class="bar" id="b2"></div><div class="bar" id="b3"></div><div class="bar" id="b4"></div></div>
+  <div class="row"><div id="lbl">Enter a password</div><div id="cnt"></div></div>
+  <div class="checks">
+    <div class="chk" id="c0"><span class="dot">✓</span>8+ chars</div>
+    <div class="chk" id="c1"><span class="dot">✓</span>Uppercase</div>
+    <div class="chk" id="c2"><span class="dot">✓</span>Number</div>
+    <div class="chk" id="c3"><span class="dot">✓</span>Symbol</div>
+  </div>
+  <div id="tip">💡 Start typing to get feedback.</div>
+</div>
+<script>
+const C=['#ef4444','#f97316','#ec4899','#16a34a'],L=['','Weak','Medium','Strong','Very Strong'],T=['','⚠️ Too weak — add more variety.','🔶 Getting better — add a symbol.','✅ Strong! One more rule to go.','🌸 Perfect! Your password is secure.'];
+function run(){
+  const p=document.getElementById('pw').value,ts=[p.length>=8,/[A-Z]/.test(p),/\d/.test(p),/[^A-Za-z0-9]/.test(p)];
+  let s=ts.filter(Boolean).length;
+  ts.forEach((v,i)=>{const e=document.getElementById('c'+i);e.classList.toggle('ok',v)});
+  const col=p?C[s-1]||C[0]:'#fde8ef';
+  for(let i=1;i<=4;i++)document.getElementById('b'+i).style.background=i<=s?col:'#fde8ef';
+  document.getElementById('lbl').textContent=p?L[s]:'Enter a password';
+  document.getElementById('lbl').style.color=p?col:'#c9a0b2';
+  document.getElementById('cnt').textContent=p?p.length+' chars':'';
+  document.getElementById('tip').textContent=p?T[s]:'💡 Start typing to get feedback.';
+}
+function tog(){const i=document.getElementById('pw');i.type=i.type==='password'?'text':'password'}
+</script>
+</body>
+</html>
